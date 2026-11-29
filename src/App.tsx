@@ -93,16 +93,7 @@ export default function YongsanBus(): JSX.Element {
   const getTimeDiff = (date1: Date, date2: Date): number => {
     const d1 = testMode ? new Date(parseTime(testTime)) : new Date(date1)
     const d2 = new Date(date2)
-    const diffInMinutes = Math.round((d2.getTime() - d1.getTime()) / 60000)
-
-    // 음수인 경우 (이미 지난 버스) 다음날 시간으로 계산
-    if (diffInMinutes < 0) {
-      const nextDay = new Date(d2)
-      nextDay.setDate(nextDay.getDate() + 1)
-      return Math.round((nextDay.getTime() - d1.getTime()) / 60000)
-    }
-
-    return diffInMinutes
+    return Math.round((d2.getTime() - d1.getTime()) / 60000)
   }
 
   /** 화면에 보여지는 현재시간을 가져오고 버스 시간을 업데이트하는 함수 
@@ -147,6 +138,10 @@ export default function YongsanBus(): JSX.Element {
     }
   }, [testMode, busTimeList])
 
+  // 상단에는 하얏트를 아직 출발하지 않은 버스만 보여 준다. 운행 중인 버스는 표에만 남는다
+  const now = testMode ? new Date(parseTime(testTime)) : new Date()
+  const nextDepartures = upcomingBus.filter((bus) => bus.getTime() > now.getTime())
+
   return (
     <>
       <Layout>
@@ -163,9 +158,9 @@ export default function YongsanBus(): JSX.Element {
                       다음 하얏트 출발
                       <br />
                       <span className="text-white dark:text-white">
-                        {upcomingBus[0] ? `${getTimeDiff(new Date(), upcomingBus[0])}분 후` : '-'}
+                        {nextDepartures[0] ? `${getTimeDiff(new Date(), nextDepartures[0])}분 후` : '-'}
                         <span className="">
-                          {upcomingBus[0] ? `(${new Date(upcomingBus[0]).toTimeString().substring(0, 5)})` : ''}
+                          {nextDepartures[0] ? `(${new Date(nextDepartures[0]).toTimeString().substring(0, 5)})` : ''}
                         </span>
                       </span>
                     </p>
@@ -175,9 +170,9 @@ export default function YongsanBus(): JSX.Element {
                       그 다음 하얏트 출발
                       <br />
                       <span className="text-white dark:text-white">
-                        {upcomingBus[1] ? `${getTimeDiff(new Date(), upcomingBus[1])}분 후` : '-'}
+                        {nextDepartures[1] ? `${getTimeDiff(new Date(), nextDepartures[1])}분 후` : '-'}
                         <span className="">
-                          {upcomingBus[1] ? `(${new Date(upcomingBus[1]).toTimeString().substring(0, 5)})` : ''}
+                          {nextDepartures[1] ? `(${new Date(nextDepartures[1]).toTimeString().substring(0, 5)})` : ''}
                         </span>
                       </span>
                     </p>
