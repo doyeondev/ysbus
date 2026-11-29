@@ -1,9 +1,7 @@
 import { useEffect, useState } from 'react'
-import Head from 'next/head'
-import Layout from '../components/Layout'
-import Image from 'next/image'
-import { yongsan } from '../utils/busData'
-import { formatTime, addMinutes, parseTime, formatTimeString } from '../utils/timeUtils'
+import Layout from './components/Layout'
+import { yongsan } from './utils/busData'
+import { addMinutes, parseTime, formatTimeString } from './utils/timeUtils'
 
 // 인터페이스 정의
 interface Station {
@@ -11,7 +9,6 @@ interface Station {
   str1?: string
   str2?: string
   leadTime: number
-  highlight?: boolean
 }
 
 interface TableScheduleProps {
@@ -19,7 +16,6 @@ interface TableScheduleProps {
   screenSize: number
   testMode: boolean
   testTime: string
-  getTimeDiff: (date1: Date, date2: Date) => number
 }
 
 export default function YongsanBus(): JSX.Element {
@@ -154,16 +150,11 @@ export default function YongsanBus(): JSX.Element {
   return (
     <>
       <Layout>
-        <Head>
-          <title>용산03 경리단길</title>
-          <meta className="description" content="용산03 경리단길" />
-          <link rel="icon" href="/favicon.ico" />
-        </Head>
         <div className="w-full">
           <div className="flex h-screen flex-col">
             <div className="flex h-full w-full flex-col place-content-center items-center space-y-8 bg-[#1DB807] dark:bg-slate-800 px-4 pb-6 pt-12 sm:px-[10vw] sm:pb-10 sm:pt-16">
               <div className="mt-4 rounded-md bg-[#E8F9E8] px-4 py-4 md:mt-3">
-                <Image alt="용산03" src="/icon/yongsan_light.svg" width={0} height={0} sizes="100vw" className="justify-cente w-[480px]" />
+                <img alt="용산03" src="/icon/yongsan_light.svg" className="w-[480px]" />
               </div>
               <main className="mx-auto flex w-full flex-col place-content-center items-center pt-2 text-base text-white dark:text-white sm:text-base md:pt-4 md:text-2xl">
                 <div className="flex place-content-center items-center space-x-8 md:space-x-16">
@@ -202,7 +193,7 @@ export default function YongsanBus(): JSX.Element {
               </div>
               <div className="mx-auto pt-8">
                 <p className="pb-2 text-xs font-semibold md:text-sm">하얏트호텔 → 남영 방향 입니다. (경리단길 하행선 버스탑승 시간표)</p>
-                <TableSchedule upcomingBus={upcomingBus} screenSize={screenSize} testMode={testMode} testTime={testTime} getTimeDiff={getTimeDiff} />
+                <TableSchedule upcomingBus={upcomingBus} screenSize={screenSize} testMode={testMode} testTime={testTime} />
                 <p className="pb-2 pt-2 text-right text-xs font-semibold md:text-sm">
                   * 본 시간표는 용산03 출발 시간표를 기준으로 제작되었습니다
                   <br /> * 운행 지연 등의 사유로 실제 도착시간에 차이가 있을 수 있습니다
@@ -216,7 +207,7 @@ export default function YongsanBus(): JSX.Element {
   )
 }
 
-function TableSchedule({ upcomingBus, screenSize, testMode, testTime, getTimeDiff }: TableScheduleProps): JSX.Element {
+function TableSchedule({ upcomingBus, screenSize, testMode, testTime }: TableScheduleProps): JSX.Element {
   const now = testMode ? new Date(parseTime(testTime)) : new Date()
 
   /** 시간 차이에 따른 메시지와 스타일을 반환하는 함수 */
@@ -253,11 +244,9 @@ function TableSchedule({ upcomingBus, screenSize, testMode, testTime, getTimeDif
               <tr key={`row${i}`} className="text-[14px] hover:bg-slate-50 dark:hover:bg-slate-600 sm:text-sm md:text-base">
                 <td className="md:px6 w-[22%] border bg-gray-50 text-center font-bold dark:bg-slate-900 md:w-[20%]">
                   {screenSize < 800 && station.str1 ? (
-                    <>
-                      <p className={`${[2, 3].includes(i) ? '' : ''}`}>
-                        {station.str1} <br /> {station.str2}
-                      </p>
-                    </>
+                    <p>
+                      {station.str1} <br /> {station.str2}
+                    </p>
                   ) : (
                     station.name
                   )}
@@ -291,7 +280,7 @@ const stations: Station[] = [
   { name: '하얏트호텔(기점)', str1: '하얏트', str2: '기점출발', leadTime: 0 },
   { name: '필리핀대사관', str1: '필리핀', str2: '대사관', leadTime: 1 },
   { name: '가야랑앞', leadTime: 2 },
-  { name: '디지텍고등학교', str1: '디지텍', str2: '고등학교', leadTime: 3, highlight: true },
-  { name: '성도약국', leadTime: 4, highlight: true },
+  { name: '디지텍고등학교', str1: '디지텍', str2: '고등학교', leadTime: 3 },
+  { name: '성도약국', leadTime: 4 },
   { name: '시장', leadTime: 4 }
 ]

@@ -1,11 +1,8 @@
-import React from 'react'
-
 interface DarkModeToggleButtonProps {
-  isDarkMode: boolean
   toggleDarkMode: () => void
 }
 
-export default function DarkModeToggleButton({ isDarkMode, toggleDarkMode }: DarkModeToggleButtonProps): JSX.Element {
+export default function DarkModeToggleButton({ toggleDarkMode }: DarkModeToggleButtonProps): JSX.Element {
   return (
     <button
       onClick={toggleDarkMode}
