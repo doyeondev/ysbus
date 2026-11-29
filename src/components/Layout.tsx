@@ -1,6 +1,5 @@
-import React, { ReactNode } from 'react'
-import Header from 'components/Header'
-// import Footer from './Footer'
+import { ReactNode } from 'react'
+import Header from './Header'
 
 interface LayoutProps {
   children: ReactNode
@@ -11,7 +10,6 @@ export default function Layout({ children }: LayoutProps): JSX.Element {
     <div className="bg-transparent">
       <Header />
       <div className="h-auto">{children}</div>
-      {/* <Footer /> */}
     </div>
   )
 }
