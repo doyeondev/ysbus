@@ -26,6 +26,7 @@
 
 - 스택: Vite + React 18 + Tailwind CSS 3. 서버 없이 정적 파일로 배포한다
 - 로컬 실행: `npm install` 후 `npm run dev`
+- 테스트: `npm test`. 버스 고르기와 남은 분 계산을 본다
 - 빌드: `npm run build`. 결과는 `dist/`에 생긴다
 - 호스팅: Cloudflare Pages
   - Build command: `npm run build`
